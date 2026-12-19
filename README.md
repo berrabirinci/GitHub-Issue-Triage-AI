@@ -97,3 +97,25 @@ docker run --rm -p 8000:8000 github-issue-triage
 ```
 
 Ardından `http://127.0.0.1:8000/docs` adresini açın. Docker imajına kaydedilmiş model ve API çalışma bağımlılıkları eklenir; ham/işlenmiş veri dosyaları ve yerel MLflow takip veritabanı eklenmez.
+
+## Dataset versioning with DVC
+
+DVC tracks the main training, validation, and test datasets. The JSONL files stay in `data/processed/`; the small `.dvc` files are tracked by Git, and DVC stores the dataset contents in its local cache. On Windows, use the included helper so DVC keeps its config and cache within the project:
+
+Check DVC-tracked data status:
+
+```powershell
+.\scripts\dvc.ps1 data status
+```
+
+After updating a dataset, refresh its pointer with `.\scripts\dvc.ps1 add <path-to-dataset>` and commit the matching `.dvc` pointer. A shared DVC remote is not configured yet, so the data cache is local to this computer. Teammates will need a shared storage location configured as a DVC remote to download the data from a fresh clone.
+
+## Data drift report
+
+Evidently compares the training data distribution with the separate validation split and saves an HTML report. It checks category/repository mix and issue text length/word-count features. This is an offline drift report; it does not continuously monitor the running API or measure model accuracy.
+
+```powershell
+poetry run python -m src.monitoring.data_drift
+```
+
+The report is saved to `reports/data_drift_validation.html`. Use `--reference` and `--current` to compare different JSONL datasets, and `--output` to choose another report path.
