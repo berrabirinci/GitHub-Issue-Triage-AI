@@ -1,0 +1,12 @@
+.git
+.venv
+__pycache__
+**/__pycache__
+*.py[cod]
+.env
+data
+mlruns
+mlartifacts
+mlflow.db*
+models/*
+!models/issue_classifier.joblib

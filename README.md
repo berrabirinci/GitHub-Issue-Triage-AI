@@ -57,3 +57,43 @@ Eğitilmiş modelle yerel tahmin almak için:
 ```powershell
 poetry run python -m src.models.predict --title "Application crashes when loading a CSV file" --body "The application crashes when I import a CSV file."
 ```
+
+## FastAPI ve Docker
+
+API, kaydedilmiş sınıflandırıcıyı yükleyip issue için kategori önerisi döndürür. GitHub etiketlerini değiştirmez.
+
+### Poetry ile yerel çalıştırma
+
+```powershell
+poetry lock
+poetry install
+poetry run uvicorn src.api.main:app --reload
+```
+
+Etkileşimli API sayfası için `http://127.0.0.1:8000/docs` adresini açın. Durum kontrolü `GET /health`; tahmin isteği `POST /predict` adresindedir:
+
+```json
+{
+  "title": "Clarify the authentication setup instructions",
+  "body": "The setup steps do not explain how to configure the access token."
+}
+```
+
+Başarılı yanıt şu biçimdedir:
+
+```json
+{
+  "category": "documentation"
+}
+```
+
+### Docker ile derleme ve çalıştırma
+
+Model dosyasının bulunduğu proje ana klasöründe şu komutları çalıştırın:
+
+```powershell
+docker build -t github-issue-triage .
+docker run --rm -p 8000:8000 github-issue-triage
+```
+
+Ardından `http://127.0.0.1:8000/docs` adresini açın. Docker imajına kaydedilmiş model ve API çalışma bağımlılıkları eklenir; ham/işlenmiş veri dosyaları ve yerel MLflow takip veritabanı eklenmez.
