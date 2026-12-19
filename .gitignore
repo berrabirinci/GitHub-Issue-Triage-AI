@@ -5,4 +5,11 @@ __pycache__/
 data/raw/*
 data/processed/*
 models/*
+mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
 **/__pycache__/
+
+!models/issue_classifier.joblib
