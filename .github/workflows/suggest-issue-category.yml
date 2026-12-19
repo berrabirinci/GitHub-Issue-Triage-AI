@@ -35,4 +35,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_URL: ${{ github.event.issue.html_url }}
           CATEGORY: ${{ steps.prediction.outputs.category }}
-        run: gh issue comment "$ISSUE_URL" --body "Model suggestion: **$CATEGORY**. Please review before applying a label."
+        run: |
+          gh issue comment "$ISSUE_URL" --body "Model suggestion: **$CATEGORY**. Please review before applying a label."
